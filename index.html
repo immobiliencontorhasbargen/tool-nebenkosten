@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Was kostet der Kauf einer Ferienimmobilie auf Usedom wirklich? Steuer, Notar, Grundbuch, Makler und Erstausstattung – in 30 Sekunden durchgerechnet.">
+<title>Kaufnebenkosten-Rechner – Was kostet der Kauf wirklich? | immobilien contor hasbargen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f0ec;color:#333}
+.topbar{background:#111;display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.topbar .brand{color:#fff;font-weight:900;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.topbar .brand span{color:#c2a04a}
+.topbar .region{color:#888;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.wrap{max-width:680px;margin:0 auto;padding:48px 16px 20px}
+
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:4px;color:#a67c2d;text-transform:uppercase;margin-bottom:14px}
+h1{font-family:'Arial Black',Arial,sans-serif;font-size:42px;line-height:1.08;font-weight:900;color:#111;text-transform:uppercase}
+h1 span{color:#a67c2d}
+.intro{font-size:17px;line-height:27px;margin:18px 0 34px;max-width:580px}
+.intro b{color:#111}
+
+.sec{background:#fff;padding:30px 30px 34px;box-shadow:0 2px 14px rgba(0,0,0,.06);margin-bottom:18px}
+.sec .step{font-size:11px;font-weight:900;letter-spacing:3px;color:#a67c2d;text-transform:uppercase;margin-bottom:8px}
+.sec h2{font-family:'Arial Black',Arial,sans-serif;font-size:23px;font-weight:900;color:#111;margin-bottom:6px}
+.sec .secline{font-size:14px;color:#999;line-height:21px;margin-bottom:8px}
+
+label{display:block;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a67c2d;margin:24px 0 9px}
+.sub{font-size:13px;color:#999;margin-top:6px;line-height:19px}
+.hints{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:2px}
+
+.price-input-wrap{position:relative}
+input[type=text].money{width:100%;border:2px solid #ddd;padding:14px 54px 14px 16px;font-family:'Arial Black',Arial,sans-serif;font-size:26px;font-weight:900;color:#111;outline:none;background:#fff}
+input[type=text].money:focus{border-color:#c2a04a;box-shadow:0 0 0 3px rgba(194,160,74,.2)}
+.price-input-wrap .euro{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:'Arial Black',Arial,sans-serif;font-size:22px;font-weight:900;color:#c2a04a}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:#e3ded4;border:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;background:#c2a04a;border:3px solid #111;margin-top:-8px;border-radius:0}
+input[type=range]::-moz-range-track{height:10px;background:#e3ded4;border:none}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:#c2a04a;border:3px solid #111;border-radius:0}
+input[type=range]:focus{outline:none}
+input[type=range]:focus::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(194,160,74,.3)}
+
+/* Posten-Karten */
+.posten{border:2px solid #ddd;margin-top:16px;transition:border-color .2s}
+.posten.aktiv{border-color:#c2a04a}
+.posten-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;gap:12px;user-select:none}
+.posten-head.klickbar{cursor:pointer}
+.posten-title{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#111}
+.posten-title small{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:#999;font-size:13px;line-height:18px;margin-top:3px}
+.posten-wert{font-family:'Arial Black',Arial,sans-serif;font-size:17px;font-weight:900;color:#111;white-space:nowrap}
+.posten.inaktiv .posten-wert{color:#ccc}
+.posten-rechts{display:flex;align-items:center;gap:14px}
+.schalter{position:relative;width:52px;height:28px;flex-shrink:0;background:#ddd;border-radius:14px;transition:background .2s}
+.posten.aktiv .schalter{background:#c2a04a}
+.schalter::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.posten.aktiv .schalter::after{left:27px}
+.posten-body{padding:0 18px 18px;display:none}
+.posten.aktiv .posten-body.hat-regler{display:block}
+.satz-zeile{display:flex;align-items:center;gap:14px}
+.satz-zeile input[type=range]{flex:1}
+.satz-anzeige{font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:16px;color:#a67c2d;min-width:70px;text-align:right}
+
+.callout{background:#fff;border-left:5px solid #c2a04a;padding:18px 22px;font-size:14px;line-height:23px;color:#555;margin-bottom:18px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.callout b{color:#a67c2d;text-transform:uppercase;letter-spacing:1px;font-size:12px;display:block;margin-bottom:4px}
+.callout a{color:#a67c2d;font-weight:700}
+
+/* Summen-Block im Ampel-Stil */
+.ampel{padding:32px 26px;text-align:center;margin-bottom:18px;box-shadow:0 4px 20px rgba(0,0,0,.15);background:#1c2a1c;border-top:6px solid #c2a04a;border-bottom:6px solid #c2a04a}
+.ampel .averdict{font-family:'Arial Black',Arial,sans-serif;font-size:27px;font-weight:900;color:#fff;line-height:1.12;text-transform:uppercase}
+.ampel .abig{font-family:'Arial Black',Arial,sans-serif;font-size:50px;font-weight:900;color:#c2a04a;margin-top:14px;line-height:1}
+.ampel .alabel{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#999;margin-top:10px;font-weight:700}
+
+.result{background:#111;color:#fff;padding:30px}
+.rtitle{font-family:'Arial Black',Arial,sans-serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#c2a04a;margin-bottom:14px;font-weight:900}
+.rrow{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #333;padding:12px 0;font-size:15px}
+.rrow:first-of-type{border-top:none}
+.rrow b{font-family:'Arial Black',Arial,sans-serif;color:#c2a04a;white-space:nowrap;font-size:16px}
+.rrow.sum{border-top:3px solid #c2a04a;font-weight:900}
+.rrow.gesamt{border-top:2px solid #c2a04a;font-weight:900}
+.rrow.gesamt b{color:#fff;font-size:20px}
+.rrow.aus{display:none}
+
+.cta{display:block;text-align:center;background:#c2a04a;color:#111;font-size:17px;font-weight:900;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:22px;margin-top:24px;transition:background .2s,color .2s,transform .2s;border:none;cursor:pointer;width:100%;font-family:Arial,Helvetica,sans-serif}
+.cta:hover{background:#a67c2d;color:#fff;transform:translateY(-2px)}
+.cta.sekundaer{background:#fff;color:#111;border:2px solid #ddd;margin-top:12px;font-size:14px;padding:16px}
+.cta.sekundaer:hover{background:#111;color:#fff;border-color:#111}
+.hint{text-align:center;font-size:13px;color:#999;margin-top:12px}
+.sign{text-align:center;font-size:14px;color:#555;font-style:italic;margin-top:8px}
+.disclaimer{font-size:12px;color:#999;margin-top:18px;line-height:18px}
+.ps{border-left:4px solid #c2a04a;padding-left:18px;font-style:italic;color:#555;font-size:15px;line-height:24px;margin:38px 0 10px}
+.footer{background:#111;color:#888;text-align:center;font-size:12px;line-height:20px;padding:28px 16px;margin-top:50px}
+.footer a{color:#c2a04a;text-decoration:none}
+.footer .claim{color:#c2a04a;letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-top:10px}
+@media(max-width:620px){
+  h1{font-size:31px}
+  .sec{padding:24px 18px 28px}
+  .ampel .abig{font-size:36px}
+  .ampel .averdict{font-size:22px}
+  input[type=text].money{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.cta,.schalter,.schalter::after,.posten{transition:none}}
+@media print{
+  body{background:#fff}
+  .cta,.hint,.sign,input[type=range],.hints,.schalter{display:none!important}
+  .posten-body{display:none!important}
+  .sec,.callout{box-shadow:none}
+  .ampel{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Immobilien Contor <span>Hasbargen</span></div>
+  <div class="region">Kaiserbäder · Usedom</div>
+</div>
+
+<div class="wrap">
+  <div class="eyebrow">Kaufnebenkosten · Ferienimmobilie</div>
+  <h1>Was kostet<br>der Kauf <span>wirklich?</span></h1>
+  <p class="intro">Der Kaufpreis ist nur die halbe Wahrheit. <b>Steuer, Notar, Grundbuch</b> – und bei einer Ferienimmobilie kommt oft noch die Erstausstattung dazu. Hier siehst du in 30 Sekunden, was wirklich auf dem Tisch liegen muss.</p>
+
+  <div class="sec">
+    <div class="step">1 · Die Basis</div>
+    <h2>Der Kaufpreis</h2>
+    <div class="secline">Grob geschätzt reicht – du suchst ja noch.</div>
+
+    <label for="kaufpreis">Kaufpreis (ca.)</label>
+    <div class="price-input-wrap">
+      <input type="text" class="money" id="kaufpreis" value="450.000" inputmode="numeric">
+      <span class="euro">€</span>
+    </div>
+    <input type="range" id="kaufpreisSlider" min="100000" max="2000000" step="10000" value="450000">
+    <div class="hints"><span>100.000&nbsp;€</span><span>2.000.000&nbsp;€</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="step">2 · Die Pflicht</div>
+    <h2>Daran führt kein Weg vorbei</h2>
+    <div class="secline">Diese drei Posten kassiert der Staat bei jedem Kauf – automatisch mitgerechnet.</div>
+
+    <div class="posten aktiv" id="p-gest" data-fix="1">
+      <div class="posten-head">
+        <div class="posten-title">Grunderwerbsteuer
+          <small>Mecklenburg-Vorpommern: 6,0&nbsp;%</small>
+        </div>
+        <div class="posten-wert" id="w-gest">–</div>
+      </div>
+    </div>
+
+    <div class="posten aktiv" id="p-notar" data-fix="1">
+      <div class="posten-head">
+        <div class="posten-title">Notar
+          <small>Beurkundung des Kaufvertrags, ca. 1,5&nbsp;%</small>
+        </div>
+        <div class="posten-wert" id="w-notar">–</div>
+      </div>
+    </div>
+
+    <div class="posten aktiv" id="p-gbuch" data-fix="1">
+      <div class="posten-head">
+        <div class="posten-title">Grundbuchamt
+          <small>Eintragung als neuer Eigentümer, ca. 0,5&nbsp;%</small>
+        </div>
+        <div class="posten-wert" id="w-gbuch">–</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="step">3 · Die Kür</div>
+    <h2>Was noch dazukommen kann</h2>
+    <div class="secline">Schalter an, Schalter aus – rechne dein Szenario zusammen.</div>
+
+    <div class="posten aktiv" id="p-makler">
+      <div class="posten-head klickbar" onclick="togglePosten('p-makler')">
+        <div class="posten-title">Maklerprovision (Käuferanteil)
+          <small>Üblich in MV: 3,57&nbsp;% inkl. MwSt. – Satz unten anpassbar</small>
+        </div>
+        <div class="posten-rechts">
+          <div class="posten-wert" id="w-makler">–</div>
+          <div class="schalter"></div>
+        </div>
+      </div>
+      <div class="posten-body hat-regler">
+        <div class="satz-zeile">
+          <input type="range" id="maklerSatz" min="0" max="7.14" step="0.01" value="3.57">
+          <div class="satz-anzeige" id="a-makler">3,57&nbsp;%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="posten inaktiv" id="p-gschuld">
+      <div class="posten-head klickbar" onclick="togglePosten('p-gschuld')">
+        <div class="posten-title">Grundschuldbestellung
+          <small>Nur bei Finanzierung: Notar + Grundbuch, ca. 0,3&nbsp;% der Darlehenssumme</small>
+        </div>
+        <div class="posten-rechts">
+          <div class="posten-wert" id="w-gschuld">–</div>
+          <div class="schalter"></div>
+        </div>
+      </div>
+      <div class="posten-body hat-regler">
+        <label style="margin-top:6px;">Darlehenssumme</label>
+        <div class="satz-zeile">
+          <input type="range" id="darlehenSlider" min="0" max="2000000" step="10000" value="300000">
+          <div class="satz-anzeige" id="a-darlehen" style="min-width:110px;">300.000&nbsp;€</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="posten inaktiv" id="p-sanierung">
+      <div class="posten-head klickbar" onclick="togglePosten('p-sanierung')">
+        <div class="posten-title">Renovierung &amp; Sanierung
+          <small>Bei Bestandsimmobilien fast immer Thema: Bad, Fenster, Heizung, Böden</small>
+        </div>
+        <div class="posten-rechts">
+          <div class="posten-wert" id="w-sanierung">–</div>
+          <div class="schalter"></div>
+        </div>
+      </div>
+      <div class="posten-body hat-regler">
+        <label style="margin-top:6px;">Budget</label>
+        <div class="satz-zeile">
+          <input type="range" id="sanierungSlider" min="0" max="250000" step="5000" value="50000">
+          <div class="satz-anzeige" id="a-sanierung" style="min-width:110px;">50.000&nbsp;€</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="posten inaktiv" id="p-moebel">
+      <div class="posten-head klickbar" onclick="togglePosten('p-moebel')">
+        <div class="posten-title">Erstausstattung &amp; Möblierung
+          <small>Für die Vermietung: Möbel, Küche, Bettwäsche, Deko – der Gast bringt nichts mit</small>
+        </div>
+        <div class="posten-rechts">
+          <div class="posten-wert" id="w-moebel">–</div>
+          <div class="schalter"></div>
+        </div>
+      </div>
+      <div class="posten-body hat-regler">
+        <label style="margin-top:6px;">Budget</label>
+        <div class="satz-zeile">
+          <input type="range" id="moebelSlider" min="0" max="100000" step="1000" value="25000">
+          <div class="satz-anzeige" id="a-moebel" style="min-width:110px;">25.000&nbsp;€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><b>Gut zu wissen</b>Bei möblierten Objekten lohnt ein Blick auf die Kaufpreisaufteilung – das kann bei der Grunderwerbsteuer bares Geld sparen. <a href="tel:+493837880888">Sprich uns an</a>, wir zeigen dir, wie das sauber läuft.</div>
+
+  <!-- ============ DIE SUMME ============ -->
+  <div class="ampel">
+    <div class="averdict">Das kommt obendrauf.</div>
+    <div class="abig" id="e-summe">–</div>
+    <div class="alabel" id="e-prozent">–</div>
+  </div>
+
+  <!-- ============ DIE RECHNUNG ============ -->
+  <div class="result">
+    <div class="rtitle">Deine Musterberechnung</div>
+    <div class="rrow"><span>Grunderwerbsteuer (6,0&nbsp;%)</span><b id="e-gest">–</b></div>
+    <div class="rrow"><span>Notar (1,5&nbsp;%)</span><b id="e-notar">–</b></div>
+    <div class="rrow"><span>Grundbuchamt (0,5&nbsp;%)</span><b id="e-gbuch">–</b></div>
+    <div class="rrow" id="z-makler"><span id="l-makler">Maklerprovision (3,57&nbsp;%)</span><b id="e-makler">–</b></div>
+    <div class="rrow aus" id="z-gschuld"><span>Grundschuldbestellung (0,3&nbsp;%)</span><b id="e-gschuld">–</b></div>
+    <div class="rrow aus" id="z-sanierung"><span>Renovierung &amp; Sanierung</span><b id="e-sanierung">–</b></div>
+    <div class="rrow aus" id="z-moebel"><span>Erstausstattung &amp; Möblierung</span><b id="e-moebel">–</b></div>
+    <div class="rrow sum"><span>= Kaufnebenkosten gesamt</span><b id="e-summe2">–</b></div>
+    <div class="rrow gesamt"><span>Gesamtaufwand – das musst du stemmen</span><b id="e-gesamt">–</b></div>
+  </div>
+
+  <a class="cta" id="cta-mail" href="#">Zeig mir passende Objekte &#9733;</a>
+  <button class="cta sekundaer" onclick="window.print()">Musterberechnung als PDF speichern &#9733;</button>
+  <div class="hint">Deine Zahlen reisen automatisch mit – nichts abtippen, nur senden.</div>
+  <div class="sign">Ich schau persönlich, was gerade passt. – Mathias Hasbargen</div>
+
+  <div class="disclaimer">Unverbindliche Musterberechnung vor Steuern. Alle Werte sind Näherungswerte auf Basis üblicher Sätze in Mecklenburg-Vorpommern (Stand 2026). Notar- und Grundbuchkosten richten sich im Einzelfall nach GNotKG, die Maklerprovision nach Vereinbarung. Keine Steuer- oder Rechtsberatung. Ohne Gewähr, mit Verstand.</div>
+
+  <div class="ps">PS: Wer die Nebenkosten kennt, verhandelt entspannter. Wer sie nicht kennt, erlebt sie beim Notar.</div>
+</div>
+
+<div class="footer">
+  immobilien contor hasbargen · Seestraße 16 · 17429 Ostseebad Heringsdorf / OT Bansin<br>
+  <a href="tel:+493837880888">+49 38378 80888</a> · <a href="mailto:info@immobilien-kaiserbaeder.de">info@immobilien-kaiserbaeder.de</a> · <a href="https://www.immobilien-kaiserbaeder.de">www.immobilien-kaiserbaeder.de</a>
+  <div class="claim">Drei Jahrzehnte Usedom. Lokal. Direkt. Und anders.</div>
+</div>
+
+<script>
+var SATZ_GEST = 0.06;
+var SATZ_NOTAR = 0.015;
+var SATZ_GBUCH = 0.005;
+var SATZ_GSCHULD = 0.003;
+
+function fmt(n){ return Math.round(n).toLocaleString('de-DE') + ' €'; }
+function parseMoney(s){
+  var n = parseInt(String(s).replace(/[^0-9]/g, ''), 10);
+  return isNaN(n) ? 0 : n;
+}
+function istAktiv(id){ return document.getElementById(id).classList.contains('aktiv'); }
+function togglePosten(id){
+  var el = document.getElementById(id);
+  if (el.getAttribute('data-fix') === '1') return;
+  el.classList.toggle('aktiv');
+  el.classList.toggle('inaktiv');
+  rechnen();
+}
+
+function rechnen(){
+  var kp = parseMoney(document.getElementById('kaufpreis').value);
+  var maklerSatz = parseFloat(document.getElementById('maklerSatz').value) / 100;
+  var darlehen = parseInt(document.getElementById('darlehenSlider').value, 10);
+  var moebel = parseInt(document.getElementById('moebelSlider').value, 10);
+  var sanierung = parseInt(document.getElementById('sanierungSlider').value, 10);
+
+  var gest = kp * SATZ_GEST;
+  var notar = kp * SATZ_NOTAR;
+  var gbuch = kp * SATZ_GBUCH;
+  var makler = istAktiv('p-makler') ? kp * maklerSatz : 0;
+  var gschuld = istAktiv('p-gschuld') ? darlehen * SATZ_GSCHULD : 0;
+  var sanierungBetrag = istAktiv('p-sanierung') ? sanierung : 0;
+  var moebelBetrag = istAktiv('p-moebel') ? moebel : 0;
+
+  var summe = gest + notar + gbuch + makler + gschuld + sanierungBetrag + moebelBetrag;
+
+  document.getElementById('w-gest').textContent = fmt(gest);
+  document.getElementById('w-notar').textContent = fmt(notar);
+  document.getElementById('w-gbuch').textContent = fmt(gbuch);
+  document.getElementById('w-makler').textContent = istAktiv('p-makler') ? fmt(makler) : '0 €';
+  document.getElementById('w-gschuld').textContent = istAktiv('p-gschuld') ? fmt(gschuld) : '0 €';
+  document.getElementById('w-sanierung').textContent = istAktiv('p-sanierung') ? fmt(sanierungBetrag) : '0 €';
+  document.getElementById('w-moebel').textContent = istAktiv('p-moebel') ? fmt(moebelBetrag) : '0 €';
+
+  document.getElementById('a-makler').textContent = (maklerSatz * 100).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' %';
+  document.getElementById('a-darlehen').textContent = fmt(darlehen);
+  document.getElementById('a-moebel').textContent = fmt(moebel);
+  document.getElementById('a-sanierung').textContent = fmt(sanierung);
+
+  document.getElementById('e-gest').textContent = fmt(gest);
+  document.getElementById('e-notar').textContent = fmt(notar);
+  document.getElementById('e-gbuch').textContent = fmt(gbuch);
+  document.getElementById('e-makler').textContent = fmt(makler);
+  document.getElementById('l-makler').textContent = 'Maklerprovision (' + (maklerSatz * 100).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' %)';
+  document.getElementById('e-gschuld').textContent = fmt(gschuld);
+  document.getElementById('e-sanierung').textContent = fmt(sanierungBetrag);
+  document.getElementById('e-moebel').textContent = fmt(moebelBetrag);
+
+  document.getElementById('z-makler').classList.toggle('aus', !istAktiv('p-makler'));
+  document.getElementById('z-gschuld').classList.toggle('aus', !istAktiv('p-gschuld'));
+  document.getElementById('z-sanierung').classList.toggle('aus', !istAktiv('p-sanierung'));
+  document.getElementById('z-moebel').classList.toggle('aus', !istAktiv('p-moebel'));
+
+  document.getElementById('e-summe').textContent = fmt(summe);
+  document.getElementById('e-summe2').textContent = fmt(summe);
+  document.getElementById('e-prozent').textContent = kp > 0
+    ? 'Kaufnebenkosten gesamt – entspricht ' + (summe / kp * 100).toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' % vom Kaufpreis'
+    : 'Kaufnebenkosten gesamt';
+  document.getElementById('e-gesamt').textContent = fmt(kp + summe);
+
+  var body = 'Moin,%0A%0Aich habe den Kaufnebenkosten-Rechner genutzt. Mein Ergebnis:%0A%0A'
+    + '- Kaufpreis (ca.): ' + encodeURIComponent(fmt(kp)) + '%0A'
+    + '- Kaufnebenkosten: ' + encodeURIComponent(fmt(summe)) + '%0A'
+    + '- Gesamtbudget: ' + encodeURIComponent(fmt(kp + summe)) + '%0A'
+    + '%0AWelche Objekte passen aktuell dazu?%0A%0AMeine Telefonnummer: %0A%0AViele Gruesse';
+  var subject = encodeURIComponent('Anfrage \u2013 Gesamtbudget ca. ' + fmt(kp + summe));
+  document.getElementById('cta-mail').href = 'mailto:anfragen@immobilien-kaiserbaeder.de?subject=' + subject + '&body=' + body;
+}
+
+// Kaufpreis-Eingabe <-> Slider koppeln
+var kpInput = document.getElementById('kaufpreis');
+var kpSlider = document.getElementById('kaufpreisSlider');
+
+kpInput.addEventListener('input', function(){
+  var n = parseMoney(kpInput.value);
+  kpSlider.value = Math.min(Math.max(n, kpSlider.min), kpSlider.max);
+  rechnen();
+});
+kpInput.addEventListener('blur', function(){
+  var n = parseMoney(kpInput.value);
+  kpInput.value = n.toLocaleString('de-DE');
+  rechnen();
+});
+kpSlider.addEventListener('input', function(){
+  kpInput.value = parseInt(kpSlider.value, 10).toLocaleString('de-DE');
+  rechnen();
+});
+
+['maklerSatz','darlehenSlider','moebelSlider','sanierungSlider'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', rechnen);
+});
+
+rechnen();
+</script>
+</body>
+</html>
